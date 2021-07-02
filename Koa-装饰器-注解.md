@@ -1,4 +1,5 @@
 Welcome to the documentation wiki!
+```javaScript
 /*
  * @Author: Summer
  * @LastEditors: Summer
@@ -265,3 +266,4 @@ export function Filter(index:number = 0, uris: string[] = []){
         lodash.unset(target, `Filter.tag`);
     }
 }
+```
