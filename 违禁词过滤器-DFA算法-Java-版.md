@@ -91,9 +91,15 @@ public class DFAWords {
                 node.isEnd = true;
             }
         }
-    }
-    
-    public List<Integer> searchWords(String word){
+    }    
+
+    /**
+    * 搜索敏感词
+    * @param word 要过滤的字符串
+    * @param strict 严格模式：使用严格模式会将那些没有连在一起的词组也过滤掉，强力去除所有的敏感词
+    * @return
+    */
+    public List<Integer> searchWords(String word, boolean strict){
         List<Integer> words = new ArrayList<Integer>();
         String[] chars = word.split(""); //// 过滤字符串数组
         // 确保敏感词索引树有内容
@@ -124,7 +130,7 @@ public class DFAWords {
                 }
             }
             // 再找到所有散落的
-            do {
+            if(strict) do {
                 vwords.clear();
                 node = this.treeRoot;
                 for (int i = 0; i < chars.length; i++) {
@@ -150,13 +156,17 @@ public class DFAWords {
     }
     
     public String filter(String word) {
-        return this.filter(word, "*");
+        return this.filter(word, "*", true);
     }
     
-    public String filter(String word, String repStr) {
+    public String filter(String word, boolean strict) {
+        return this.filter(word, "*", strict);
+    }
+    
+    public String filter(String word, String repStr, boolean strict) {
         StringBuffer words = new StringBuffer(word);
-        for(int i: this.searchWords(word)) {
-           words.replace(i, i + 1, repStr);
+        for (int i : this.searchWords(word,strict)) {
+            words.replace(i, i + 1, repStr);
         }
         return words.toString();
     }
